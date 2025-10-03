@@ -1,0 +1,168 @@
+/*
+	By MH11
+*/
+
+console.dir('MH11');
+
+window.PorfolioConfig = {
+	name: 'MH11',
+	jobTitle: 'Mohammad Hadadpour',
+	jobDescription: 'Specialized in Linux, Servers, and Cybersecurity with expertise in IT infrastructure and related technologies.',
+	skills: [{
+			name: 'Programming',
+			description: 'Proficient in C, C++, C#, Lua, PHP, Python, Bash, SQL, JavaScript, HTML, CSS.'
+		},
+		{
+			name: 'Cybersecurity',
+			description: 'Expert in penetration testing, vulnerability assessment, and infrastructure hardening using tools such as Nmap, Burp Suite, OWASP ZAP, Nessus, and Wireshark; academic research on the OWASP Web Security Testing Guide (WSTG) with hands-on implementation.'
+		},
+		{
+			name: 'Linux',
+			description: 'Proficient in managing multiple distributions (Kali, Ubuntu, RHEL, CentOS, Alma) with strong skills in system administration, shell scripting, and server performance optimization.'
+		},
+		{
+			name: 'Networking',
+			description: 'Solid understanding of network protocols, routing and switching; hands-on with Cisco Packet Tracer, telecom systems (ADSL, VDSL, FTTH, MDF) and real-world network troubleshooting.'
+		},
+		{
+			name: 'DevOps',
+			description: 'Familiar with Git/GitHub/GitLab workflows, virtualization technologies (VMware, VirtualBox, WSL) and deployment pipelines; emphasis on CI/CD integration and efficient environment setups.'
+		},
+		{
+			name: 'Infrastructure',
+			description: 'Experience with virtualization and scalable infrastructure setups; awareness of cloud principles and deployment best practices for reliable and secure operation.'
+		},
+		{
+			name: 'Leadership',
+			description: 'Leading technical teams and managing IT projects with focus on Agile methodologies, Scrum, and efficient collaboration.'
+		}
+	],
+	works: [{
+			name: 'ParsVT Installer',
+			link: 'https://github.com/ParsVT/linux-installer',
+			description: 'Shell script to install ParsVT CRM, repair server configurations, and install SSL certificate on Linux (CentOS and all RHEL-based).'
+		},
+		{
+			name: 'ParsVT Requirements Checker',
+			link: 'https://github.com/ParsVT/requirements-checker',
+			description: 'Database information, PHP extensions, PHP configuration, security configuration and other information checker for ParsVT CRM requirements.'
+		},
+		{
+			name: 'MTA NaaB:RPG Gamemode',
+			link: 'https://github.com/whoismh11/mta-naabrpg-gamemode',
+			description: 'GTA:SA MTA NaaB:RPG advanced game-mode (fa-IR).'
+		},
+		{
+			name: 'TeknoMW3 Adminmodes',
+			link: 'https://github.com/whoismh11/teknomw3-adminmodes',
+			description: 'TeknoGods Call of Duty: Modern Warfare 3 - MyAdmin & NaaBAdmin & NaaBAdminiSnipe advanced admin-modes.'
+		}
+	],
+	hobbies: [{
+			name: 'Video Gaming',
+			description: 'I love immersing myself in games like Call of Duty Warzone, Counter-Strike 2, and Dota 2. Gaming isn’t just fun for me; it’s also a way to challenge myself, sharpen my reflexes, and enjoy competitive teamwork.'
+		},
+		{
+			name: 'Game Streaming',
+			description: 'Sharing my gameplay on platforms like Aparat is something I enjoy a lot. I like connecting with viewers, showing my skills, and creating entertaining and interactive streams.'
+		},
+		{
+			name: 'Cybersecurity Research',
+			description: 'I’m passionate about exploring the world of cybersecurity. I enjoy learning about vulnerabilities, testing security measures, and understanding how to protect systems and data in real-world scenarios.'
+		},
+		{
+			name: 'Watching Anime',
+			description: 'I enjoy exploring anime for its unique stories, creative art, and inspiring characters. Watching anime helps me relax and sparks my imagination.'
+		}
+	],
+	contacts: {
+		email: 'REDACTED_EMAIL',
+		mobileNo: 'REDACTED_PHONE',
+		phoneNo: '',
+		links: [{
+				name: 'GitHub',
+				link: 'https://github.com/whoismh11'
+			},
+			{
+				name: 'LinkedIn',
+				link: 'https://linkedin.com/in/whoismh11'
+			},
+			{
+				name: 'Instagram',
+				link: 'https://instagram.com/whoismh11'
+			},
+			{
+				name: 'YouTube',
+				link: 'https://youtube.com/@whoismh11'
+			},
+			{
+				name: 'Aparat',
+				link: 'https://aparat.com/whoismh11'
+			}
+		]
+	}
+};
+
+let vm = new Vue({
+	el: '#app',
+	vuetify: new Vuetify({
+		theme: {
+			dark: true,
+			themes: {
+				dark: {
+					primary: '#19c113',
+					secondary: '#424242',
+					accent: '#82B1FF',
+					error: '#FF5252',
+					info: '#2196F3',
+					success: '#4CAF50',
+					warning: '#FFC107'
+				}
+			}
+		}
+	}),
+	data() {
+		return {
+			menu: false,
+			...window.PorfolioConfig
+		};
+	},
+	computed: {
+		$isMobile() {
+			return this.$vuetify.breakpoint.smAndDown;
+		},
+		sectionHeight() {
+			return {
+				style: 'min-height: 100vh',
+				class: 'fill-height'
+			}
+		},
+		contactLinks() {
+			if (this.contacts && this.contacts.links && this.contacts.links.length) {
+				return this.contacts.links;
+			}
+			return [];
+		}
+	}
+});
+
+AOS.init({
+	once: true,
+	delay: 0
+});
+
+document.oncontextmenu = new Function("return false;")
+
+$(document).keydown(function(event) {
+	if (event.keyCode == 123) { // F12
+		return false;
+	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 73) { // Ctrl+Shift+I
+		return false;
+	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 67) { // Ctrl+Shift+C
+		return false;
+	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 81) { // Ctrl+Shift+Q
+		return false;
+	} else if (event.ctrlKey && event.keyCode == 85) { // Ctrl+U
+		return false;
+	}
+});

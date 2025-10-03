@@ -1,0 +1,146 @@
+<!--
+	By MH11
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+		<meta name="msapplication-TileColor" content="#da532c" />
+		<meta name="theme-color" content="#ffffff" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui" />
+		<meta property="og:title" content="whoismh11" />
+		<meta property="og:description" content="Mohammad Hadadpour" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="https://mh11.ir/assets/mh11.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image:alt" content="whoismh11" />
+		<meta name="twitter:title" content="whoismh11" />
+		<meta name="twitter:description" content="Mohammad Hadadpour" />
+		<title>whoismh11</title>
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+		<link rel="manifest" href="assets/site.webmanifest" />
+		<link href="css/materialdesignicons.min.css" rel="stylesheet" />
+		<link href="css/vuetify.min.css" rel="stylesheet" />
+		<link href="css/aos.css" rel="stylesheet" />
+		<link href="css/style.css" rel="stylesheet" />
+	</head>
+	<body>
+		<div id="app">
+			<v-app>
+				<header class="container" v-bind="sectionHeight">
+					<v-row align="center">
+						<v-col cols="12" md="6" data-aos="fade-up">
+							<h1 class="display-4 primary--text">{{name}}</h1>
+							<h2 class="primary--text">{{jobTitle}}</h2>
+							<p>{{jobDescription}}</p>
+							<nav>
+								<v-btn href="#skills" text="text" class="primary--text">/Skills</v-btn>
+								<v-btn href="#works" text="text" class="primary--text">/Recent Works</v-btn>
+								<v-btn href="#hobbies" text="text" class="primary--text">/Hobbies</v-btn>
+								<v-btn href="#contact" text="text" class="primary--text" outlined="outlined">/Contacts</v-btn>
+							</nav>
+						</v-col>
+					</v-row>
+				</header>
+				<main class="container">
+					<section class="row mb-5" id="skills">
+						<v-col cols="12" md="6">
+							<h1 class="primary--text" data-aos="fade-up">/Skills</h1>
+						</v-col>
+						<v-col v-for="(skill, index) in skills" cols="12" :key="index">
+							<v-card hover="hover" height="100%" data-aos="fade-up">
+								<v-card-text>
+									<h2 class="primary--text">>
+										{{skill.name}}
+									</h2>
+									<br />
+									<p>:{{skill.description}}</p>
+								</v-card-text>
+								<v-footer>
+									<v-spacer></v-spacer>
+									<small class="primary--text">~/.skills</small>
+								</v-footer>
+							</v-card>
+						</v-col>
+					</section>
+					<section class="row mb-5" id="works">
+						<v-col cols="12" md="6">
+							<h1 class="primary--text" data-aos="fade-up">/Recent Works</h1>
+						</v-col>
+						<v-col v-for="(work, index) in works" cols="12" :key="index">
+							<v-card hover="hover" height="100%" data-aos="fade-up" rel="noreferrer" target="_blank" :href="work.link" >
+								<v-card-text>
+									<h2 class="primary--text">>
+										{{work.name}}
+									</h2>
+									<br />
+									<p>:{{work.description}}</p>
+								</v-card-text>
+								<v-footer>
+									<v-spacer></v-spacer>
+									<small class="primary--text">~/.works</small>
+								</v-footer>
+							</v-card>
+						</v-col>
+					</section>
+					<section class="row mb-5" id="hobbies">
+						<v-col cols="12" md="6">
+							<h1 class="primary--text" data-aos="fade-up">/My Hobbies</h1>
+						</v-col>
+						<v-col v-for="(hobby, index) in hobbies" cols="12" :key="index">
+							<v-card hover="hover" height="100%" data-aos="fade-up">
+								<v-card-text>
+									<h2 class="primary--text">>
+										{{hobby.name}}
+									</h2>
+									<br />
+									<p>:{{hobby.description}}</p>
+								</v-card-text>
+								<v-footer>
+									<v-spacer></v-spacer>
+									<small class="primary--text">~/.hobbies</small>
+								</v-footer>
+							</v-card>
+						</v-col>
+					</section>
+					<section class="row justify-center" id="contact">
+						<v-col cols="12" md="10" class="text-center">
+							<h1 class="primary--text" data-aos="fade-up">/Let's Talk!</h1>
+						</v-col>
+						<v-col cols="12" sm="6" md="4" class="text-center">
+							<v-row>
+								<v-col class="text-center" cols="12" data-aos="fade-up">
+									<h3 v-if="contacts && contacts.email">{{contacts.email}}</h3>
+									<h3 v-if="contacts && contacts.mobileNo">{{contacts.mobileNo}}</h3>
+									<h3 v-if="contacts && contacts.phoneNo">{{contacts.phoneNo}}</h3>
+								</v-col>
+								<v-col class="text-center" cols="12" data-aos="fade-up">
+									<v-btn class="ma-1" v-for="(link, index) in contactLinks" outlined="outlined" rounded="rounded" target="_blank" :href="link.link" :key="index" color="primary">
+										{{link.name}}
+									</v-btn>
+								</v-col>
+							</v-row>
+						</v-col>
+					</section>
+				</main>
+				<footer class="v-footer v-sheet theme--dark" data-booted="true">
+					<v-spacer></v-spacer>
+					<small>&copy; Designed by <a href="https://github.com/whoismh11" target="_blank" title="Mohammad Hadadpour">MH11</a></small>
+				</footer>
+			</v-app>
+		</div>
+		<script src="js/vue.js"></script>
+		<script src="js/vuetify.js"></script>
+		<script src="js/aos.js"></script>
+		<script src="js/jquery.min.js"></script>
+		<script src="js/main.js"></script>
+	</body>
+</html>
