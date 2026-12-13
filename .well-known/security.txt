@@ -1,4 +1,4 @@
-Contact: mailto:REDACTED_EMAIL
+Contact: mailto:info@mh11.ir
 Expires: 2027-06-13T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://mh11.ir/.well-known/security.txt
