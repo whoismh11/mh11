@@ -1,0 +1,8 @@
+# OS / editor noise (also blocked at server level by .htaccess)
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.tmp
+*~

@@ -1,38 +1,48 @@
+<!DOCTYPE html>
 <!--
 	By MH11
 -->
 
-<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-		<meta name="msapplication-TileColor" content="#da532c" />
-		<meta name="theme-color" content="#ffffff" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Mohammad Hadadpour (MH11) — Linux, servers, cybersecurity and IT infrastructure." />
+		<meta name="author" content="Mohammad Hadadpour" />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://mh11.ir/" />
+		<meta name="theme-color" content="#000000" />
+		<meta name="msapplication-TileColor" content="#000000" />
+		<meta name="msapplication-TileImage" content="assets/mstile-150x150.png" />
+		<meta name="msapplication-config" content="assets/browserconfig.xml" />
 		<meta property="og:title" content="whoismh11" />
 		<meta property="og:description" content="Mohammad Hadadpour" />
 		<meta property="og:type" content="website" />
-		<meta property="og:image" content="https://mh11.ir/assets/mh11.png" />
+		<meta property="og:url" content="https://mh11.ir/" />
+		<meta property="og:site_name" content="whoismh11" />
+		<meta property="og:image" content="https://mh11.ir/assets/og-image.png" />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="whoismh11" />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:image:alt" content="whoismh11" />
 		<meta name="twitter:title" content="whoismh11" />
 		<meta name="twitter:description" content="Mohammad Hadadpour" />
+		<meta name="twitter:image" content="https://mh11.ir/assets/og-image.png" />
+		<meta name="twitter:image:alt" content="whoismh11" />
 		<title>whoismh11</title>
 		<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
 		<link rel="manifest" href="assets/site.webmanifest" />
-		<link href="css/materialdesignicons.min.css" rel="stylesheet" />
+		<link rel="preload" href="fonts/HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DMyQtMlrTA.woff2" as="font" type="font/woff2" crossorigin />
 		<link href="css/vuetify.min.css" rel="stylesheet" />
 		<link href="css/aos.css" rel="stylesheet" />
 		<link href="css/style.css" rel="stylesheet" />
+		<noscript><style>#app, .skip-link { display: none; }</style></noscript>
 	</head>
 	<body>
+		<a class="skip-link" href="#content">Skip to content</a>
 		<div id="app">
 			<v-app>
 				<header class="container" v-bind="sectionHeight">
@@ -42,25 +52,25 @@
 							<h2 class="primary--text">{{jobTitle}}</h2>
 							<p>{{jobDescription}}</p>
 							<nav>
-								<v-btn href="#skills" text="text" class="primary--text">/Skills</v-btn>
-								<v-btn href="#works" text="text" class="primary--text">/Recent Works</v-btn>
-								<v-btn href="#hobbies" text="text" class="primary--text">/Hobbies</v-btn>
-								<v-btn href="#contact" text="text" class="primary--text" outlined="outlined">/Contacts</v-btn>
+								<v-btn href="#skills" text class="primary--text">/Skills</v-btn>
+								<v-btn href="#works" text class="primary--text">/Recent Works</v-btn>
+								<v-btn href="#hobbies" text class="primary--text">/Hobbies</v-btn>
+								<v-btn href="#contact" text class="primary--text" outlined>/Contacts</v-btn>
 							</nav>
 						</v-col>
 					</v-row>
 				</header>
-				<main class="container">
+				<main class="container" id="content" tabindex="-1">
 					<section class="row mb-5" id="skills">
 						<v-col cols="12" md="6">
-							<h1 class="primary--text" data-aos="fade-up">/Skills</h1>
+							<h2 class="primary--text" data-aos="fade-up">/Skills</h2>
 						</v-col>
-						<v-col v-for="(skill, index) in skills" cols="12" :key="index">
-							<v-card hover="hover" height="100%" data-aos="fade-up">
+						<v-col v-for="skill in skills" cols="12" :key="skill.name">
+							<v-card hover height="100%" data-aos="fade-up">
 								<v-card-text>
-									<h2 class="primary--text">>
+									<h3 class="primary--text">>
 										{{skill.name}}
-									</h2>
+									</h3>
 									<br />
 									<p>:{{skill.description}}</p>
 								</v-card-text>
@@ -73,14 +83,14 @@
 					</section>
 					<section class="row mb-5" id="works">
 						<v-col cols="12" md="6">
-							<h1 class="primary--text" data-aos="fade-up">/Recent Works</h1>
+							<h2 class="primary--text" data-aos="fade-up">/Recent Works</h2>
 						</v-col>
-						<v-col v-for="(work, index) in works" cols="12" :key="index">
-							<v-card hover="hover" height="100%" data-aos="fade-up" rel="noreferrer" target="_blank" :href="work.link" >
+						<v-col v-for="work in works" cols="12" :key="work.name">
+							<v-card hover height="100%" data-aos="fade-up" :rel="work.link ? 'noopener noreferrer' : undefined" :target="work.link ? '_blank' : undefined" :href="work.link || undefined">
 								<v-card-text>
-									<h2 class="primary--text">>
+									<h3 class="primary--text">>
 										{{work.name}}
-									</h2>
+									</h3>
 									<br />
 									<p>:{{work.description}}</p>
 								</v-card-text>
@@ -93,14 +103,14 @@
 					</section>
 					<section class="row mb-5" id="hobbies">
 						<v-col cols="12" md="6">
-							<h1 class="primary--text" data-aos="fade-up">/My Hobbies</h1>
+							<h2 class="primary--text" data-aos="fade-up">/My Hobbies</h2>
 						</v-col>
-						<v-col v-for="(hobby, index) in hobbies" cols="12" :key="index">
-							<v-card hover="hover" height="100%" data-aos="fade-up">
+						<v-col v-for="hobby in hobbies" cols="12" :key="hobby.name">
+							<v-card hover height="100%" data-aos="fade-up">
 								<v-card-text>
-									<h2 class="primary--text">>
+									<h3 class="primary--text">>
 										{{hobby.name}}
-									</h2>
+									</h3>
 									<br />
 									<p>:{{hobby.description}}</p>
 								</v-card-text>
@@ -113,17 +123,17 @@
 					</section>
 					<section class="row justify-center" id="contact">
 						<v-col cols="12" md="10" class="text-center">
-							<h1 class="primary--text" data-aos="fade-up">/Let's Talk!</h1>
+							<h2 class="primary--text" data-aos="fade-up">/Let's Talk!</h2>
 						</v-col>
 						<v-col cols="12" sm="6" md="4" class="text-center">
 							<v-row>
 								<v-col class="text-center" cols="12" data-aos="fade-up">
-									<h3 v-if="contacts && contacts.email">{{contacts.email}}</h3>
-									<h3 v-if="contacts && contacts.mobileNo">{{contacts.mobileNo}}</h3>
-									<h3 v-if="contacts && contacts.phoneNo">{{contacts.phoneNo}}</h3>
+									<p class="contact-detail" v-if="decodedEmail"><a :href="'mailto:' + decodedEmail">{{decodedEmail}}</a></p>
+									<p class="contact-detail" v-if="decodedMobileNo"><a :href="'tel:' + decodedMobileNo">{{decodedMobileNo}}</a></p>
+									<p class="contact-detail" v-if="decodedPhoneNo"><a :href="'tel:' + decodedPhoneNo">{{decodedPhoneNo}}</a></p>
 								</v-col>
 								<v-col class="text-center" cols="12" data-aos="fade-up">
-									<v-btn class="ma-1" v-for="(link, index) in contactLinks" outlined="outlined" rounded="rounded" target="_blank" :href="link.link" :key="index" color="primary">
+									<v-btn class="ma-1" v-for="link in contactLinks" outlined rounded rel="noopener noreferrer" target="_blank" :href="link.link" :key="link.name" color="primary">
 										{{link.name}}
 									</v-btn>
 								</v-col>
@@ -133,14 +143,16 @@
 				</main>
 				<footer class="v-footer v-sheet theme--dark" data-booted="true">
 					<v-spacer></v-spacer>
-					<small>&copy; Designed by <a href="https://github.com/whoismh11" target="_blank" title="Mohammad Hadadpour">MH11</a></small>
+					<small>&copy; Designed by <a href="https://github.com/whoismh11" target="_blank" rel="noopener noreferrer" title="Mohammad Hadadpour">MH11</a></small>
 				</footer>
 			</v-app>
 		</div>
+		<noscript>
+			<p class="noscript-msg">This website needs JavaScript to display its content. Please enable JavaScript or visit <a href="https://github.com/whoismh11">github.com/whoismh11</a>.</p>
+		</noscript>
 		<script src="js/vue.js"></script>
 		<script src="js/vuetify.js"></script>
 		<script src="js/aos.js"></script>
-		<script src="js/jquery.min.js"></script>
 		<script src="js/main.js"></script>
 	</body>
 </html>

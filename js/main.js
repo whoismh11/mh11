@@ -2,9 +2,27 @@
 	By MH11
 */
 
-console.dir('MH11');
+// Contact e-mail / phone numbers below are stored Base64-encoded
+// (see README). decodeContact() turns them back into plain values
+// at runtime so they can be shown and linked (mailto: / tel:).
+function decodeContact(value) {
+	if (typeof value !== 'string' || !value) {
+		return '';
+	}
+	try {
+		var base64 = value.replace(/\s+/g, '');
+		if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+			return value;
+		}
+		base64 += '='.repeat((4 - (base64.length % 4)) % 4);
+		var decoded = atob(base64);
+		return /^[\x20-\x7E]+$/.test(decoded) ? decoded : value;
+	} catch (e) {
+		return value;
+	}
+}
 
-window.PorfolioConfig = {
+window.PortfolioConfig = {
 	name: 'MH11',
 	jobTitle: 'Mohammad Hadadpour',
 	jobDescription: 'Specialized in Linux, Servers, and Cybersecurity with expertise in IT infrastructure and related technologies.',
@@ -103,66 +121,74 @@ window.PorfolioConfig = {
 	}
 };
 
-let vm = new Vue({
-	el: '#app',
-	vuetify: new Vuetify({
-		theme: {
-			dark: true,
-			themes: {
-				dark: {
-					primary: '#19c113',
-					secondary: '#424242',
-					accent: '#82B1FF',
-					error: '#FF5252',
-					info: '#2196F3',
-					success: '#4CAF50',
-					warning: '#FFC107'
+if (window.Vue && window.Vuetify) {
+	new Vue({
+		el: '#app',
+		vuetify: new Vuetify({
+			theme: {
+				dark: true,
+				themes: {
+					dark: {
+						primary: '#19c113',
+						secondary: '#424242',
+						accent: '#82B1FF',
+						error: '#FF5252',
+						info: '#2196F3',
+						success: '#4CAF50',
+						warning: '#FFC107'
+					}
 				}
 			}
-		}
-	}),
-	data() {
-		return {
-			menu: false,
-			...window.PorfolioConfig
-		};
-	},
-	computed: {
-		$isMobile() {
-			return this.$vuetify.breakpoint.smAndDown;
-		},
-		sectionHeight() {
+		}),
+		data() {
 			return {
-				style: 'min-height: 100vh',
-				class: 'fill-height'
-			}
+				...window.PortfolioConfig
+			};
 		},
-		contactLinks() {
-			if (this.contacts && this.contacts.links && this.contacts.links.length) {
-				return this.contacts.links;
+		computed: {
+			decodedEmail() {
+				return decodeContact(this.contacts && this.contacts.email);
+			},
+			decodedMobileNo() {
+				return decodeContact(this.contacts && this.contacts.mobileNo);
+			},
+			decodedPhoneNo() {
+				return decodeContact(this.contacts && this.contacts.phoneNo);
+			},
+			sectionHeight() {
+				return {
+					style: 'min-height: 100vh',
+					class: 'fill-height'
+				}
+			},
+			contactLinks() {
+				if (this.contacts && this.contacts.links && this.contacts.links.length) {
+					return this.contacts.links;
+				}
+				return [];
 			}
-			return [];
 		}
+	});
+} else {
+	var appEl = document.getElementById('app');
+	if (appEl) {
+		appEl.innerHTML =
+			'<main id="content" tabindex="-1"><p class="noscript-msg">This website failed to load its scripts. ' +
+			'Please visit <a href="https://github.com/whoismh11">github.com/whoismh11</a>.</p></main>';
 	}
-});
+}
 
-AOS.init({
-	once: true,
-	delay: 0
-});
+// Without AOS, [data-aos] elements would stay at opacity: 0 (aos.css);
+// fall back to making them visible instead of hiding the content.
+if (window.AOS) {
+	AOS.init({
+		once: true,
+		delay: 0
+	});
+} else {
+	document.documentElement.classList.add('no-aos');
+}
 
-document.oncontextmenu = new Function("return false;")
-
-$(document).keydown(function(event) {
-	if (event.keyCode == 123) { // F12
-		return false;
-	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 73) { // Ctrl+Shift+I
-		return false;
-	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 67) { // Ctrl+Shift+C
-		return false;
-	} else if (event.ctrlKey && event.shiftKey && event.keyCode == 81) { // Ctrl+Shift+Q
-		return false;
-	} else if (event.ctrlKey && event.keyCode == 85) { // Ctrl+U
-		return false;
-	}
-});
+// NOTE: right-click / DevTools shortcuts are intentionally NOT blocked.
+// Blocking them does not protect source code (all front-end code is
+// delivered to the browser anyway) and only harms legitimate users.

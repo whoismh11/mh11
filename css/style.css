@@ -84,6 +84,8 @@
 
 html {
 	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: #272727 #000;
 }
 
 ::-moz-selection {
@@ -137,10 +139,81 @@ html {
 	font-family: 'Source Code Pro', monospace !important;
 }
 
-:-webkit-any(article, aside, nav, section) h1 {
+/* -- Accessibility / semantics -- */
+
+/* Single-h1 heading hierarchy (sections are h2, cards are h3):
+   keep the original visual sizes. */
+main section > div > h2 {
 	font-size: 2em;
-	margin-block-start: 0.67em;
-	margin-block-end: 0.67em;
-	margin-top: 0;
-	margin-bottom: 0;
+}
+
+.v-card__text > h3 {
+	font-size: 1.5em;
+}
+
+.contact-detail {
+	font-size: 1.17em;
+	font-weight: 700;
+}
+
+.contact-detail a {
+	color: inherit;
+}
+
+a:focus-visible {
+	outline: 2px solid #19c113;
+	outline-offset: 2px;
+}
+
+.noscript-msg {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	padding: 1rem;
+	background: #000;
+	color: #fff;
+	text-align: center;
+	font-family: 'Source Code Pro', monospace;
+}
+
+.noscript-msg a {
+	color: #19c113;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	[data-aos] {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+}
+
+/* Shown only when aos.js failed to load (see main.js) */
+html.no-aos [data-aos] {
+	opacity: 1 !important;
+	transform: none !important;
+}
+
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 1rem;
+	z-index: 100;
+	padding: 0.5rem 1rem;
+	background: #19c113;
+	color: #000;
+	font-family: 'Source Code Pro', monospace;
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	top: 1rem;
+}
+
+main[tabindex="-1"]:focus {
+	outline: none;
 }
