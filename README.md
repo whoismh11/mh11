@@ -65,7 +65,7 @@ canvas.convert("RGB").save("assets/og-image.png", optimize=True)
 
 ## Project structure
 
-```
+```text
 ├── index.html            # portfolio page (Vue in-DOM templates)
 ├── 4xx.html / 5xx.html   # static error pages (no JS)
 ├── css/                  # vuetify, aos, style.css, error.css
@@ -95,7 +95,3 @@ verified on Apache 2.4.72).
 ## License
 
 GNU Affero General Public License v3.0 — see [LICENSE](LICENSE).
-
-## Contribution
-
-- [Discord](https://discord.gg/2JjvhAk)
