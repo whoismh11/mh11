@@ -7,7 +7,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Mohammad Hadadpour (MH11) — Linux, servers, cybersecurity and IT infrastructure." />
+		<meta name="description" content="Mohammad Hadadpour (MH11), Founder, CEO & Developer of NaaB Tech — Linux, servers, cybersecurity and IT infrastructure." />
 		<meta name="author" content="Mohammad Hadadpour" />
 		<meta name="robots" content="index, follow" />
 		<link rel="canonical" href="https://mh11.ir/" />
@@ -16,7 +16,7 @@
 		<meta name="msapplication-TileImage" content="assets/mstile-150x150.png" />
 		<meta name="msapplication-config" content="assets/browserconfig.xml" />
 		<meta property="og:title" content="whoismh11" />
-		<meta property="og:description" content="Mohammad Hadadpour" />
+		<meta property="og:description" content="Founder, CEO & Developer of NaaB Tech — Linux, servers, cybersecurity and IT infrastructure." />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://mh11.ir/" />
 		<meta property="og:site_name" content="whoismh11" />
@@ -27,7 +27,7 @@
 		<meta property="og:image:alt" content="whoismh11" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="whoismh11" />
-		<meta name="twitter:description" content="Mohammad Hadadpour" />
+		<meta name="twitter:description" content="Founder, CEO & Developer of NaaB Tech — Linux, servers, cybersecurity and IT infrastructure." />
 		<meta name="twitter:image" content="https://mh11.ir/assets/og-image.png" />
 		<meta name="twitter:image:alt" content="whoismh11" />
 		<title>whoismh11</title>
@@ -53,6 +53,7 @@
 							<p>{{jobDescription}}</p>
 							<nav>
 								<v-btn href="#skills" text class="primary--text">/Skills</v-btn>
+								<v-btn href="#company" text class="primary--text">/NaaB Tech</v-btn>
 								<v-btn href="#works" text class="primary--text">/Recent Works</v-btn>
 								<v-btn href="#hobbies" text class="primary--text">/Hobbies</v-btn>
 								<v-btn href="#contact" text class="primary--text" outlined>/Contacts</v-btn>
@@ -81,6 +82,42 @@
 							</v-card>
 						</v-col>
 					</section>
+					<section class="row mb-5" id="company" v-if="naab">
+						<v-col cols="12" md="6">
+							<h2 class="primary--text" data-aos="fade-up">/{{naab.name}}</h2>
+						</v-col>
+						<v-col cols="12">
+							<v-card hover height="100%" data-aos="fade-up">
+								<v-card-text>
+									<p>{{naab.description}}</p>
+								</v-card-text>
+								<v-footer>
+									<v-spacer></v-spacer>
+									<small class="primary--text">~/naabtech.ir</small>
+								</v-footer>
+							</v-card>
+						</v-col>
+						<v-col v-for="focus in naab.focusAreas" cols="12" md="4" :key="focus.name">
+							<v-card hover height="100%" data-aos="fade-up">
+								<v-card-text>
+									<h3 class="primary--text">>
+										{{focus.name}}
+									</h3>
+									<br />
+									<p>:{{focus.description}}</p>
+								</v-card-text>
+								<v-footer>
+									<v-spacer></v-spacer>
+									<small class="primary--text">~/services</small>
+								</v-footer>
+							</v-card>
+						</v-col>
+						<v-col cols="12" data-aos="fade-up">
+							<v-btn class="ma-1" v-for="link in naab.links" outlined rounded rel="noopener noreferrer" target="_blank" :href="link.link" :key="link.name" color="primary">
+								{{link.name}}
+							</v-btn>
+						</v-col>
+					</section>
 					<section class="row mb-5" id="works">
 						<v-col cols="12" md="6">
 							<h2 class="primary--text" data-aos="fade-up">/Recent Works</h2>
@@ -92,7 +129,8 @@
 										{{work.name}}
 									</h3>
 									<br />
-									<p>:{{work.description}}</p>
+									<p v-if="work.tag">[{{work.tag}}] :{{work.description}}</p>
+									<p v-else>:{{work.description}}</p>
 								</v-card-text>
 								<v-footer>
 									<v-spacer></v-spacer>
@@ -138,7 +176,7 @@
 				</main>
 				<footer class="v-footer v-sheet theme--dark" data-booted="true">
 					<v-spacer></v-spacer>
-					<small>&copy; Designed by <a href="https://github.com/whoismh11" target="_blank" rel="noopener noreferrer" title="Mohammad Hadadpour">MH11</a></small>
+					<small>&copy; MH11 · Founder, CEO & Developer of <a href="https://github.com/NaaBTech" target="_blank" rel="noopener noreferrer" title="NaaB Tech">NaaB Tech</a> at <a href="https://naabtech.ir" target="_blank" rel="noopener noreferrer" title="naabtech.ir">naabtech.ir</a></small>
 				</footer>
 			</v-app>
 		</div>

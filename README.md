@@ -1,13 +1,15 @@
 # MH11 Template
 
-Personal website template of **Mohammad Hadadpour (MH11)** — Linux, servers,
+Personal website template of **Mohammad Hadadpour (MH11)**, Founder, CEO &
+Developer of **[NaaB Tech](https://naabtech.ir)** — Linux, servers,
 cybersecurity and IT infrastructure.
 
 - [Preview](https://mh11.ir)
 
 ## Features
 
-- Single-page portfolio: Skills, Recent Works, Hobbies and Contact sections
+- Single-page portfolio: Skills, NaaB Tech (company) section, Recent Works,
+  Hobbies and Contact sections
 - All page content is driven by one config object (`window.PortfolioConfig`
   in `js/main.js`) — edit that file to customize the whole site
 - Dark terminal-style theme (`#19c113` on black, Source Code Pro)
@@ -42,8 +44,10 @@ off Vue 2 are the known paths to a materially lighter page; everything else
 Edit `window.PortfolioConfig` in `js/main.js`:
 
 - `name`, `jobTitle`, `jobDescription` — header content
-- `skills[]`, `works[]` (with `link`), `hobbies[]` — card sections;
-  works cards are rendered as real links (`<a target="_blank">`)
+- `skills[]`, `works[]` (with `link` and optional `tag`), `hobbies[]` —
+  card sections; works cards are rendered as real links (`<a target="_blank">`)
+- `naab` — the NaaB Tech company section (description, `focusAreas[]`,
+  `links[]`); omit it and the section disappears
 - `contacts.links[]` — social buttons (GitHub, LinkedIn, …)
 
 Shared preview image: replace `assets/mh11.png` and regenerate

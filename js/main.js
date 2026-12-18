@@ -5,7 +5,7 @@
 window.PortfolioConfig = {
 	name: 'MH11',
 	jobTitle: 'Mohammad Hadadpour',
-	jobDescription: 'Specialized in Linux, Servers, and Cybersecurity with expertise in IT infrastructure and related technologies.',
+	jobDescription: 'Founder, CEO & Developer of NaaB Tech. Specialized in Linux, Servers, and Cybersecurity with expertise in IT infrastructure and related technologies.',
 	skills: [{
 			name: 'Programming',
 			description: 'Proficient in C, C++, C#, Lua, PHP, Python, Bash, SQL, JavaScript, HTML, CSS.'
@@ -35,15 +35,86 @@ window.PortfolioConfig = {
 			description: 'Leading technical teams and managing IT projects with focus on Agile methodologies, Scrum, and efficient collaboration.'
 		}
 	],
+	naab: {
+		name: 'NaaB Tech',
+		description: 'Technology company delivering solutions across IT, software engineering, and cybersecurity — where security is built into the design, not added as a final check.',
+		focusAreas: [{
+				name: 'Cybersecurity',
+				description: 'Protecting systems, applications, and the data they handle.'
+			},
+			{
+				name: 'Software & Technology',
+				description: 'Designing and engineering reliable, maintainable software and technology products.'
+			},
+			{
+				name: 'IT Solutions',
+				description: 'Advising on, and implementing, the technology and infrastructure an organization relies on.'
+			}
+		],
+		links: [{
+				name: 'Website',
+				link: 'https://naabtech.ir'
+			},
+			{
+				name: 'GitHub',
+				link: 'https://github.com/NaaBTech'
+			},
+			{
+				name: 'NaaB Tools',
+				link: 'https://github.com/NaaBTech/naab-tools'
+			},
+			{
+				name: 'LinkedIn',
+				link: 'https://linkedin.com/company/naabtech'
+			},
+			{
+				name: 'X',
+				link: 'https://x.com/naabtech'
+			},
+			{
+				name: 'Telegram',
+				link: 'https://t.me/NaaBTech'
+			},
+			{
+				name: 'Instagram',
+				link: 'https://instagram.com/naabtech.ir'
+			}
+		]
+	},
 	works: [{
-			name: 'ParsVT Installer',
-			link: 'https://github.com/ParsVT/linux-installer',
-			description: 'Shell script to install ParsVT CRM, repair server configurations, and install SSL certificate on Linux (CentOS and all RHEL-based).'
+			name: 'NaaB Tools',
+			link: 'https://github.com/NaaBTech/naab-tools',
+			tag: 'NaaB Tech',
+			description: 'Free online developer, cryptography, and security tools suite. All client-side, fast, and privacy-friendly — at naabtools.ir.'
+		},
+		{
+			name: 'OWASP WSTG (fa-IR)',
+			link: 'https://github.com/whoismh11/owasp-wstg-fa',
+			tag: 'Research',
+			description: 'Official Persian translation of the OWASP Web Security Testing Guide (WSTG v4.2).'
+		},
+		{
+			name: 'Tournaments Template',
+			link: 'https://github.com/whoismh11/tournaments-template',
+			tag: 'Web Design',
+			description: 'GAMEGG Tournaments template with “Random Name Picker” and “Random Team Generator” web applications.'
 		},
 		{
 			name: 'ParsVT Requirements Checker',
 			link: 'https://github.com/ParsVT/requirements-checker',
+			tag: 'ParsVT CRM',
 			description: 'Database information, PHP extensions, PHP configuration, security configuration and other information checker for ParsVT CRM requirements.'
+		},
+		{
+			name: 'Modular Linux Installer',
+			link: 'https://github.com/ParsVT/ParsVT-Installers',
+			tag: 'ParsVT CRM',
+			description: 'Cross-platform automated deployment scripts for ParsVT CRM (Linux & Windows).'
+		},
+		{
+			name: 'ParsVT Installer [Archived]',
+			link: 'https://github.com/ParsVT/linux-installer',
+			description: 'Shell script to install ParsVT CRM, repair server configurations, and install SSL certificate on Linux (CentOS and all RHEL-based).'
 		},
 		{
 			name: 'MTA NaaB:RPG Gamemode',
@@ -51,7 +122,7 @@ window.PortfolioConfig = {
 			description: 'GTA:SA MTA NaaB:RPG advanced game-mode (fa-IR).'
 		},
 		{
-			name: 'TeknoMW3 Adminmodes',
+			name: 'TeknoMW3 Adminmodes [Archived]',
 			link: 'https://github.com/whoismh11/teknomw3-adminmodes',
 			description: 'TeknoGods Call of Duty: Modern Warfare 3 - MyAdmin & NaaBAdmin & NaaBAdminiSnipe advanced admin-modes.'
 		}
@@ -75,6 +146,10 @@ window.PortfolioConfig = {
 	],
 	contacts: {
 		links: [{
+				name: 'NaaB Tech',
+				link: 'https://github.com/NaaBTech'
+			},
+			{
 				name: 'GitHub',
 				link: 'https://github.com/whoismh11'
 			},
