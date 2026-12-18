@@ -44,10 +44,6 @@ Edit `window.PortfolioConfig` in `js/main.js`:
 - `name`, `jobTitle`, `jobDescription` — header content
 - `skills[]`, `works[]` (with `link`), `hobbies[]` — card sections;
   works cards are rendered as real links (`<a target="_blank">`)
-- `contacts.email` / `contacts.mobileNo` — stored **Base64-encoded** and
-  decoded at runtime into working `mailto:` / `tel:` links. To encode a
-  new value: `printf %s 'you@example.com' | base64`
-  (note: this is obfuscation only, not encryption — anyone can decode it)
 - `contacts.links[]` — social buttons (GitHub, LinkedIn, …)
 
 Shared preview image: replace `assets/mh11.png` and regenerate

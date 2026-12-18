@@ -128,11 +128,6 @@
 						<v-col cols="12" sm="6" md="4" class="text-center">
 							<v-row>
 								<v-col class="text-center" cols="12" data-aos="fade-up">
-									<p class="contact-detail" v-if="decodedEmail"><a :href="'mailto:' + decodedEmail">{{decodedEmail}}</a></p>
-									<p class="contact-detail" v-if="decodedMobileNo"><a :href="'tel:' + decodedMobileNo">{{decodedMobileNo}}</a></p>
-									<p class="contact-detail" v-if="decodedPhoneNo"><a :href="'tel:' + decodedPhoneNo">{{decodedPhoneNo}}</a></p>
-								</v-col>
-								<v-col class="text-center" cols="12" data-aos="fade-up">
 									<v-btn class="ma-1" v-for="link in contactLinks" outlined rounded rel="noopener noreferrer" target="_blank" :href="link.link" :key="link.name" color="primary">
 										{{link.name}}
 									</v-btn>

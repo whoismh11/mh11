@@ -2,26 +2,6 @@
 	By MH11
 */
 
-// Contact e-mail / phone numbers below are stored Base64-encoded
-// (see README). decodeContact() turns them back into plain values
-// at runtime so they can be shown and linked (mailto: / tel:).
-function decodeContact(value) {
-	if (typeof value !== 'string' || !value) {
-		return '';
-	}
-	try {
-		var base64 = value.replace(/\s+/g, '');
-		if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
-			return value;
-		}
-		base64 += '='.repeat((4 - (base64.length % 4)) % 4);
-		var decoded = atob(base64);
-		return /^[\x20-\x7E]+$/.test(decoded) ? decoded : value;
-	} catch (e) {
-		return value;
-	}
-}
-
 window.PortfolioConfig = {
 	name: 'MH11',
 	jobTitle: 'Mohammad Hadadpour',
@@ -94,9 +74,6 @@ window.PortfolioConfig = {
 		}
 	],
 	contacts: {
-		email: 'REDACTED_EMAIL',
-		mobileNo: 'REDACTED_PHONE',
-		phoneNo: '',
 		links: [{
 				name: 'GitHub',
 				link: 'https://github.com/whoismh11'
@@ -146,15 +123,6 @@ if (window.Vue && window.Vuetify) {
 			};
 		},
 		computed: {
-			decodedEmail() {
-				return decodeContact(this.contacts && this.contacts.email);
-			},
-			decodedMobileNo() {
-				return decodeContact(this.contacts && this.contacts.mobileNo);
-			},
-			decodedPhoneNo() {
-				return decodeContact(this.contacts && this.contacts.phoneNo);
-			},
 			sectionHeight() {
 				return {
 					style: 'min-height: 100vh',
