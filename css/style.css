@@ -88,6 +88,10 @@ html {
 	scrollbar-color: #272727 #000;
 }
 
+body {
+	cursor: default;
+}
+
 ::-moz-selection {
 	background-color: #19c113;
 	color: #000;
