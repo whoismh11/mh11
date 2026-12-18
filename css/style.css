@@ -151,6 +151,23 @@ main section > div > h2 {
 	font-size: 1.5em;
 }
 
+/* Keep the footer pinned to the bottom of the card: make the card a
+   flex column so the <v-footer> sits right below the text instead of
+   floating with a gap underneath it. This matches how the works cards
+   already render. */
+section .v-card {
+	display: flex;
+	flex-direction: column;
+}
+
+section .v-card .v-card__text {
+	flex: 1 1 auto;
+}
+
+section .v-card > .v-footer {
+	margin-top: auto;
+}
+
 .contact-detail {
 	font-size: 1.17em;
 	font-weight: 700;

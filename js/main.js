@@ -60,10 +60,6 @@ window.PortfolioConfig = {
 				link: 'https://github.com/NaaBTech'
 			},
 			{
-				name: 'NaaB Tools',
-				link: 'https://github.com/NaaBTech/naab-tools'
-			},
-			{
 				name: 'LinkedIn',
 				link: 'https://linkedin.com/company/naabtech'
 			},
@@ -82,16 +78,16 @@ window.PortfolioConfig = {
 		]
 	},
 	works: [{
-			name: 'NaaB Tools',
-			link: 'https://github.com/NaaBTech/naab-tools',
-			tag: 'NaaB Tech',
-			description: 'Free online developer, cryptography, and security tools suite. All client-side, fast, and privacy-friendly — at naabtools.ir.'
-		},
-		{
 			name: 'OWASP WSTG (fa-IR)',
 			link: 'https://github.com/whoismh11/owasp-wstg-fa',
 			tag: 'Research',
 			description: 'Official Persian translation of the OWASP Web Security Testing Guide (WSTG v4.2).'
+		},
+		{
+			name: 'NaaB Tools',
+			link: 'https://github.com/NaaBTech/naab-tools',
+			tag: 'NaaB Tech',
+			description: 'Free online developer, cryptography, and security tools suite. All client-side, fast, and privacy-friendly — at naabtools.ir.'
 		},
 		{
 			name: 'Tournaments Template',
@@ -106,15 +102,10 @@ window.PortfolioConfig = {
 			description: 'Database information, PHP extensions, PHP configuration, security configuration and other information checker for ParsVT CRM requirements.'
 		},
 		{
-			name: 'Modular Linux Installer',
+			name: 'ParsVT Installers',
 			link: 'https://github.com/ParsVT/ParsVT-Installers',
 			tag: 'ParsVT CRM',
 			description: 'Cross-platform automated deployment scripts for ParsVT CRM (Linux & Windows).'
-		},
-		{
-			name: 'ParsVT Installer [Archived]',
-			link: 'https://github.com/ParsVT/linux-installer',
-			description: 'Shell script to install ParsVT CRM, repair server configurations, and install SSL certificate on Linux (CentOS and all RHEL-based).'
 		},
 		{
 			name: 'MTA NaaB:RPG Gamemode',
