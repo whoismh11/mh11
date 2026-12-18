@@ -96,16 +96,16 @@ window.PortfolioConfig = {
 			description: 'GAMEGG Tournaments template with “Random Name Picker” and “Random Team Generator” web applications.'
 		},
 		{
-			name: 'ParsVT Requirements Checker',
-			link: 'https://github.com/ParsVT/requirements-checker',
-			tag: 'ParsVT CRM',
-			description: 'Database information, PHP extensions, PHP configuration, security configuration and other information checker for ParsVT CRM requirements.'
-		},
-		{
 			name: 'ParsVT Installers',
 			link: 'https://github.com/ParsVT/ParsVT-Installers',
 			tag: 'ParsVT CRM',
 			description: 'Cross-platform automated deployment scripts for ParsVT CRM (Linux & Windows).'
+		},
+		{
+			name: 'ParsVT Requirements Checker',
+			link: 'https://github.com/ParsVT/requirements-checker',
+			tag: 'ParsVT CRM',
+			description: 'Database information, PHP extensions, PHP configuration, security configuration and other information checker for ParsVT CRM requirements.'
 		},
 		{
 			name: 'MTA NaaB:RPG Gamemode',
@@ -137,10 +137,6 @@ window.PortfolioConfig = {
 	],
 	contacts: {
 		links: [{
-				name: 'NaaB Tech',
-				link: 'https://github.com/NaaBTech'
-			},
-			{
 				name: 'GitHub',
 				link: 'https://github.com/whoismh11'
 			},
