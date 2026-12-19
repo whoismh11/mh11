@@ -50,7 +50,7 @@
 						<v-col cols="12" md="6" data-aos="fade-up">
 							<h1 class="display-4 primary--text">{{name}}</h1>
 							<h2 class="primary--text">{{jobTitle}}</h2>
-							<p>{{jobDescription}}</p>
+							<p class="typed-line" :data-text="jobDescription">{{jobDescription}}</p>
 							<nav>
 								<v-btn href="#skills" text class="primary--text">/Skills</v-btn>
 								<v-btn href="#company" text class="primary--text">/NaaB Tech</v-btn>
@@ -187,5 +187,6 @@
 		<script src="js/vuetify.js"></script>
 		<script src="js/aos.js"></script>
 		<script src="js/main.js"></script>
+		<script src="js/typing.js"></script>
 	</body>
 </html>
