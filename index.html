@@ -39,13 +39,32 @@
 		<link href="css/vuetify.min.css" rel="stylesheet" />
 		<link href="css/aos.css" rel="stylesheet" />
 		<link href="css/style.css" rel="stylesheet" />
-		<noscript><style>#app, .skip-link { display: none; }</style></noscript>
+		<noscript><style>#app, #preloader, .skip-link { display: none; }</style></noscript>
 	</head>
 	<body>
 		<div id="preloader" role="status" aria-label="Loading">
 			<span class="preloader-cursor" aria-hidden="true">&gt;_</span>
 			<span class="preloader-text">loading...</span>
 		</div>
+		<script>
+			// Safety net if js/preload.js fails to load: never trap the page.
+			(function () {
+				var fallback = window.setTimeout(function () {
+					var p = document.getElementById('preloader');
+					if (p) { p.classList.add('preload-done'); }
+				}, 5000);
+				window.addEventListener('load', function () {
+					// preload.js is responsible for removal; only act if it is missing.
+					window.setTimeout(function () {
+						var p = document.getElementById('preloader');
+						if (p && !p.classList.contains('preload-done') && !window.__preloaderManaged) {
+							p.classList.add('preload-done');
+							window.clearTimeout(fallback);
+						}
+					}, 5000);
+				}, { once: true });
+			})();
+		</script>
 		<a class="skip-link" href="#content">Skip to content</a>
 		<div id="app">
 			<v-app>

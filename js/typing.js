@@ -21,14 +21,22 @@
 		return;
 	}
 
-	el.textContent = '';
+	// Keep the full text in place until typing actually starts, and
+	// never leave a partial line if the tab is hidden or Vue re-renders.
 	var i = 0;
 	var timer = setInterval(function () {
 		i += 2;
+		if (document.visibilityState === 'hidden') {
+			el.textContent = fullText;
+			clearInterval(timer);
+			el.classList.add('typed-done');
+			return;
+		}
 		el.textContent = fullText.slice(0, i);
 		if (i >= fullText.length) {
 			clearInterval(timer);
 			el.classList.add('typed-done');
 		}
 	}, 18);
+	el._typingTimer = timer;
 })();
