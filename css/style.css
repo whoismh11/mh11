@@ -239,6 +239,44 @@ main[tabindex="-1"]:focus {
 	outline: none;
 }
 
+/* Terminal-style preloader (see js/preload.js). Fixed overlay matching
+   the site theme; fades out once the app is ready and is removed from
+   the DOM — a hard 3.5s timeout in preload.js guarantees it never
+   traps the page. */
+#preloader {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background: #000;
+	color: #19c113;
+	font-family: 'Source Code Pro', monospace;
+	font-size: 1.25rem;
+	transition: opacity 0.4s ease;
+}
+
+#preloader.preload-done {
+	opacity: 0;
+	pointer-events: none;
+}
+
+#preloader .preloader-cursor {
+	animation: typed-blink 0.8s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#preloader {
+		transition: none;
+	}
+
+	#preloader .preloader-cursor {
+		animation: none;
+	}
+}
+
 /* Terminal typing cursor (see js/typing.js) */
 .typed-line::after {
 	content: '_';

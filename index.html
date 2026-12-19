@@ -42,6 +42,10 @@
 		<noscript><style>#app, .skip-link { display: none; }</style></noscript>
 	</head>
 	<body>
+		<div id="preloader" role="status" aria-label="Loading">
+			<span class="preloader-cursor" aria-hidden="true">&gt;_</span>
+			<span class="preloader-text">loading...</span>
+		</div>
 		<a class="skip-link" href="#content">Skip to content</a>
 		<div id="app">
 			<v-app>
@@ -188,5 +192,6 @@
 		<script src="js/aos.js"></script>
 		<script src="js/main.js"></script>
 		<script src="js/typing.js"></script>
+		<script src="js/preload.js"></script>
 	</body>
 </html>
