@@ -10,14 +10,19 @@
 
 	var preloader = document.getElementById('preloader');
 	if (!preloader) return;
-	window.__preloaderManaged = true;
 
 	var hidden = false;
 
 	function hide() {
 		if (hidden) return;
 		hidden = true;
+		window.__preloaderHidden = true;
 		preloader.classList.add('preload-done');
+		try {
+			window.dispatchEvent(new CustomEvent('preloader:hide'));
+		} catch (e) {
+			// Ignore if CustomEvent is unavailable
+		}
 		// Remove from the DOM after the fade so it never intercepts clicks.
 		window.setTimeout(function () {
 			if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
@@ -26,14 +31,16 @@
 
 	function whenReady() {
 		// Wait for the Vue app to mount (h1 populated with real text,
-		// not the raw {{name}} template) and fonts to settle.
+		// not the raw {{name}} template) or the fallback error message,
+		// and let fonts settle.
 		var waited = 0;
 		var timer = window.setInterval(function () {
 			waited += 50;
 			var mounted = document.querySelector('header h1');
 			var mountedOk = mounted && mounted.textContent.trim() &&
 				mounted.textContent.indexOf('{{') === -1;
-			if (mountedOk || waited > 2500) {
+			var failed = Boolean(document.querySelector('#app .noscript-msg'));
+			if (mountedOk || failed || waited > 2500) {
 				window.clearInterval(timer);
 				if (document.fonts && document.fonts.ready) {
 					document.fonts.ready.then(function () { hide(); }).catch(hide);

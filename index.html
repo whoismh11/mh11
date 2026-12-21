@@ -46,25 +46,6 @@
 			<span class="preloader-cursor" aria-hidden="true">&gt;_</span>
 			<span class="preloader-text">loading...</span>
 		</div>
-		<script>
-			// Safety net if js/preload.js fails to load: never trap the page.
-			(function () {
-				var fallback = window.setTimeout(function () {
-					var p = document.getElementById('preloader');
-					if (p) { p.classList.add('preload-done'); }
-				}, 5000);
-				window.addEventListener('load', function () {
-					// preload.js is responsible for removal; only act if it is missing.
-					window.setTimeout(function () {
-						var p = document.getElementById('preloader');
-						if (p && !p.classList.contains('preload-done') && !window.__preloaderManaged) {
-							p.classList.add('preload-done');
-							window.clearTimeout(fallback);
-						}
-					}, 5000);
-				}, { once: true });
-			})();
-		</script>
 		<a class="skip-link" href="#content">Skip to content</a>
 		<div id="app">
 			<v-app>
@@ -74,7 +55,7 @@
 							<h1 class="display-4 primary--text">{{name}}</h1>
 							<h2 class="primary--text">{{jobTitle}}</h2>
 							<p class="typed-line" :data-text="jobDescription">{{jobDescription}}</p>
-							<nav>
+							<nav aria-label="Primary">
 								<v-btn href="#skills" text class="primary--text">/Skills</v-btn>
 								<v-btn href="#company" text class="primary--text">/NaaB Tech</v-btn>
 								<v-btn href="#works" text class="primary--text">/Recent Works</v-btn>
@@ -136,7 +117,7 @@
 							</v-card>
 						</v-col>
 						<v-col cols="12" data-aos="fade-up">
-							<v-btn class="ma-1" v-for="link in naab.links" outlined rounded rel="noopener noreferrer" target="_blank" :href="link.link" :key="link.name" color="primary">
+							<v-btn class="mr-2 mb-2" v-for="link in naab.links" outlined rounded rel="noopener noreferrer" target="_blank" :href="link.link" :key="link.name" color="primary">
 								{{link.name}}
 							</v-btn>
 						</v-col>

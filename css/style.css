@@ -88,6 +88,12 @@ html {
 	scrollbar-color: #272727 #000;
 }
 
+html,
+body {
+	background-color: #000;
+	color: #fff;
+}
+
 body {
 	cursor: default;
 }
@@ -153,6 +159,12 @@ main section > div > h2 {
 
 .v-card__text > h3 {
 	font-size: 1.5em;
+}
+
+header nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
 }
 
 /* Keep the footer pinned to the bottom of the card: make the card a
@@ -241,7 +253,8 @@ main[tabindex="-1"]:focus {
 
 /* Terminal-style preloader (see js/preload.js). Fixed overlay matching
    the site theme; fades out once the app is ready and is removed from
-   the DOM — a hard 3.5s timeout in preload.js guarantees it never
+   the DOM — a 3.5s hard timeout in preload.js plus a 5s CSS failsafe
+   animation (CSP-safe, no inline script needed) guarantee it never
    traps the page. */
 #preloader {
 	position: fixed;
@@ -256,11 +269,21 @@ main[tabindex="-1"]:focus {
 	font-family: 'Source Code Pro', monospace;
 	font-size: 1.25rem;
 	transition: opacity 0.4s ease;
+	animation: preloader-failsafe 0.4s ease 5s forwards;
 }
 
 #preloader.preload-done {
+	animation: none;
 	opacity: 0;
 	pointer-events: none;
+}
+
+@keyframes preloader-failsafe {
+	to {
+		opacity: 0;
+		pointer-events: none;
+		visibility: hidden;
+	}
 }
 
 #preloader .preloader-cursor {

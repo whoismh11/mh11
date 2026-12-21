@@ -13,30 +13,76 @@
 	if (!el) return;
 
 	var fullText = (el.getAttribute('data-text') || el.textContent || '').trim();
-	if (!fullText) return;
+	if (!fullText || fullText.indexOf('{{') !== -1) return;
 
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		el.textContent = fullText;
 		el.classList.add('typed-done');
 		return;
 	}
 
-	// Keep the full text in place until typing actually starts, and
-	// never leave a partial line if the tab is hidden or Vue re-renders.
-	var i = 0;
-	var timer = setInterval(function () {
-		i += 2;
-		if (document.visibilityState === 'hidden') {
+	var started = false;
+	var fallbackTimer = null;
+
+	function startTyping() {
+		if (started) return;
+		started = true;
+		if (fallbackTimer !== null) {
+			window.clearTimeout(fallbackTimer);
+			fallbackTimer = null;
+		}
+
+		// Preserve rendered block height while typing to prevent hero layout shift.
+		var fullHeight = el.offsetHeight;
+		if (fullHeight > 0) {
+			el.style.minHeight = fullHeight + 'px';
+		}
+
+		var i = 0;
+		var timer = null;
+
+		function finish() {
+			if (timer !== null) {
+				clearInterval(timer);
+				timer = null;
+			}
 			el.textContent = fullText;
-			clearInterval(timer);
+			el.style.minHeight = '';
 			el.classList.add('typed-done');
+			document.removeEventListener('visibilitychange', onVisibilityChange);
+		}
+
+		function onVisibilityChange() {
+			if (document.visibilityState === 'hidden') {
+				finish();
+			}
+		}
+
+		if (document.visibilityState === 'hidden') {
+			finish();
 			return;
 		}
-		el.textContent = fullText.slice(0, i);
-		if (i >= fullText.length) {
-			clearInterval(timer);
-			el.classList.add('typed-done');
-		}
-	}, 18);
-	el._typingTimer = timer;
+
+		document.addEventListener('visibilitychange', onVisibilityChange);
+		el.textContent = '';
+
+		timer = setInterval(function () {
+			i += 2;
+			if (i >= fullText.length) {
+				finish();
+				return;
+			}
+			el.textContent = fullText.slice(0, i);
+		}, 18);
+		el._typingTimer = timer;
+	}
+
+	var preloader = document.getElementById('preloader');
+	if (!preloader || preloader.classList.contains('preload-done') || window.__preloaderHidden) {
+		startTyping();
+	} else {
+		window.addEventListener('preloader:hide', startTyping, { once: true });
+		// Fallback in case preload.js failed to load and CSS failsafe hid the overlay.
+		fallbackTimer = window.setTimeout(startTyping, 5000);
+	}
 })();

@@ -68,17 +68,23 @@ canvas.convert("RGB").save("assets/og-image.png", optimize=True)
 ```text
 ├── index.html            # portfolio page (Vue in-DOM templates)
 ├── 4xx.html / 5xx.html   # static error pages (no JS)
+├── favicon.ico           # root shortcut icon
 ├── css/                  # vuetify, aos, style.css, error.css
-├── js/                   # vue, vuetify, aos, main.js (site config + app)
+├── js/                   # vue, vuetify, aos, main.js, typing.js, preload.js
 ├── fonts/                # Source Code Pro / Press Start 2P (woff2 subsets)
 ├── assets/               # favicons, manifest, og-image, cursor.gif
 ├── .well-known/security.txt
 ├── robots.txt / sitemap.xml
+├── build.py              # builds host-ready upload bundle into dist/
 └── .htaccess             # Apache: HTTPS/www redirect, security headers,
                           # compression, caching, sensitive-file deny-list
 ```
 
-## Deployment
+## Build & Deployment
+
+Run `python build.py` to generate a clean, minified, host-ready bundle in
+`dist/` (containing only the runtime site files to upload to your web root,
+excluding repo metadata and `assets/mh11.png`).
 
 Any static host works. On Apache, `.htaccess` is picked up automatically;
 it assumes the site is served from the document root (`mh11.ir`).
